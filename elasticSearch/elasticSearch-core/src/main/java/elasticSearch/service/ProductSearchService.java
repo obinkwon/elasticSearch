@@ -1,5 +1,6 @@
 package elasticSearch.service;
 
+import co.elastic.clients.elasticsearch._types.query_dsl.TextQueryType;
 import elasticSearch.document.ProductDocument;
 import elasticSearch.dto.ProductCreateRequestDto;
 import elasticSearch.repository.ProductSearchRepository;
@@ -26,7 +27,7 @@ public class ProductSearchService {
                 .multiMatch(mm -> mm
                     .query(keyword)
                     .fields("name", "name._2gram", "name._3gram")
-                    .type(co.elastic.clients.elasticsearch._types.query_dsl.TextQueryType.BoolPrefix)
+                    .type(TextQueryType.BoolPrefix)
                 )
             )
             .withMaxResults(10)
